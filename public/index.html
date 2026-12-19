@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewpoint" content = "width=device-width, initial-scale=1.0">
+    <title>Lab monitor </title>
+
+</head>
+<body>
+    <h1>Lab Monitor</h1>
+    <p>CPU: <span id="cpu">---</span>%</p>
+    <p>RAM: <span id="ram">---</span>%</p>
+    <script>
+        async function update() {
+            const res = await fetch ("/api/status");
+            const data = await res.json();
+            document.getElementById("cpu").textContent = data.cpu;
+            document.getElementById("ram").textContent = data.ram;
+        }
+        update();
+        setInterval(update, 2000);
+    </script>
+</body>
+</html>
