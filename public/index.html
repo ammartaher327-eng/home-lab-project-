@@ -10,13 +10,26 @@
     <h1>Lab Monitor</h1>
     <p>CPU: <span id="cpu">---</span>%</p>
     <p>RAM: <span id="ram">---</span>%</p>
+    <p>Status: <span id="status">---</span></p>
     <script>
         async function update() {
             const res = await fetch ("/api/status");
             const data = await res.json();
-            document.getElementById("cpu").textContent = data.cpu;
-            document.getElementById("ram").textContent = data.ram;
-        }
+            const statusE1= document.getElementById("status");
+            if (data.online) {
+                statusE1.textContent = "Online";
+                statusE1.style.color = "green";
+                document.getElementById("cpu").textContent = data.cpu;
+                document.getElementById("ram").textContent = data.ram;
+            } else {
+                statusE1.textContent = "Offline";
+                statusE1.style.color = "red";
+                document.getElementById("cpu").textContent = "---";
+                document.getElementById("ram").textContent = "---";
+     
+            
+            
+        }};
         update();
         setInterval(update, 2000);
     </script>
