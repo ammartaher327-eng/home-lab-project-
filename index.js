@@ -1,11 +1,19 @@
 const express = require('express');
 const app = express();
+let latest = { cpu: 0, ram: 0 };
 
-app.use(express.static("public"));
+app.use(express.json());
+app.use(express.static('public'));  
 
+
+app.post("/api/stats", (req, res) => {
+    latest = { cpu: req.body.cpu, ram: req.body.ram , time: Date.now()};
+    res.json({ok: true});
+}
+);
 
 app.get("/api/status", (req, res) => {
-    res.json({ cpu: Math.floor(Math.random() * 100), ram: Math.floor(Math.random() * 100) });
+    res.json(latest);
 });
 
 
